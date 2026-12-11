@@ -15,12 +15,13 @@ pub fn sum_all(arr: &mut [i32; 2]) -> i32 {
 pub fn solution1(arr: &mut [i32; 2]) -> i32 {
     arr.sort();
     println!("  arr: {:?}", arr);
-    let range: [Range<i32>; 1] = [(arr[0]..arr[1]).into()];
+    let range: Range<i32> = (arr[0]..arr[1]+1).into();
+    // let range: Range<i32> = (arr[0]..=arr[1]).into(); ❌ `..=` produces a different type, which
+    //                                                      causes a type mismatch with your explicit `Range<i32>` annotation
     println!("arr: {:?}, range: {:?}", arr, range);
-    // let sum: i32 = range.sum();
-    // println!(" sum: {sum}");
-    // sum
-    0
+    let sum: i32 = range.sum();
+    println!(" sum: {sum}");
+    sum
 }
 
 #[cfg(test)]
