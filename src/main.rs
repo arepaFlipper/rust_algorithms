@@ -1,7 +1,11 @@
 use cli_table::{format::Justify, print_stdout, Cell, Style, Table};
 use colored::*;
 use std::io::{self, Write};
-use std::{collections::BTreeMap, error::Error, process::Command};
+use std::{
+    collections::BTreeMap,
+    error::Error,
+    process::{Command, Output},
+};
 
 pub mod exercises;
 
@@ -70,7 +74,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         if exc.trim() == "all".to_string() {
             let output = Command::new("cargo").arg("test").output()?;
 
-            io::stdout().write_all(&output.stdout)?;
+            report(&output);
+            continue;
         }
 
         let exc = match exc.trim().parse() {
@@ -102,9 +107,44 @@ fn main() -> Result<(), Box<dyn Error>> {
             .arg(exercises.get(&exc).expect("Exercise not found"))
             .output()?;
 
-        io::stdout().write_all(&output.stdout)?;
-        //io::stderr().write_all(&output.stderr)?;
+        report(&output);
     }
 
     Ok(())
+}
+
+/// Prints the output of `cargo test` with colors and emojis:
+/// ✅ in green for passing tests, ❌ in red for failing ones.
+fn report(output: &Output) {
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let mut saw_result = false;
+
+    for line in stdout.lines() {
+        let trimmed = line.trim_start();
+        if trimmed.starts_with("test ") && line.ends_with(" ... ok") {
+            println!("✅ {}", line.green());
+        } else if trimmed.starts_with("test ") && line.ends_with(" ... FAILED") {
+            println!("❌ {}", line.red());
+        } else if trimmed.starts_with("test result: ok.") {
+            saw_result = true;
+            println!("✅ {}", line.green().bold());
+        } else if trimmed.starts_with("test result: FAILED.") {
+            saw_result = true;
+            println!("❌ {}", line.red().bold());
+        } else {
+            println!("{}", line);
+        }
+    }
+
+    // A compile error produces no test results: show the compiler output.
+    if !output.status.success() && !saw_result {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        println!("{}", stderr.red());
+    }
+
+    if output.status.success() {
+        println!("{}", "✅ All tests passed!".green().bold());
+    } else {
+        println!("{}", "❌ Some tests failed.".red().bold());
+    }
 }
