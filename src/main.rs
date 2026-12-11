@@ -4,7 +4,12 @@ use std::io::{self, Write};
 use std::{
     collections::BTreeMap,
     error::Error,
+    fs,
+    path::Path,
     process::{Command, Output},
+    sync::mpsc::{self, Receiver, RecvTimeoutError},
+    thread,
+    time::{Duration, SystemTime},
 };
 
 pub mod exercises;
@@ -60,16 +65,18 @@ fn main() -> Result<(), Box<dyn Error>> {
             .bold(true),
     )?;
 
-    loop {
-        let mut exc = String::new();
+    // Read stdin on its own thread so the watch loop can wait for a key
+    // press and for file changes at the same time.
+    let input = spawn_stdin_reader();
 
+    loop {
         print!(
             "===> {} ({}): ",
             "Enter number of exercise".bold(),
             "To quit type 0".yellow()
         );
         io::stdout().flush()?;
-        io::stdin().read_line(&mut exc)?;
+        let Ok(exc) = input.recv() else { break }; // stdin closed
 
         if exc.trim() == "all".to_string() {
             let output = Command::new("cargo").arg("test").output()?;
@@ -101,16 +108,77 @@ fn main() -> Result<(), Box<dyn Error>> {
             continue;
         }
 
-        let output = Command::new("cargo")
-            .arg("test")
-            .arg("--")
-            .arg(exercises.get(&exc).expect("Exercise not found"))
-            .output()?;
-
-        report(&output);
+        let name = exercises.get(&exc).expect("Exercise not found");
+        if !watch_exercise(name, &input)? {
+            break; // stdin closed
+        }
     }
 
     Ok(())
+}
+
+/// Sends every line typed on stdin through a channel.
+fn spawn_stdin_reader() -> Receiver<String> {
+    let (tx, rx) = mpsc::channel();
+    thread::spawn(move || loop {
+        let mut line = String::new();
+        match io::stdin().read_line(&mut line) {
+            Ok(0) | Err(_) => break,
+            Ok(_) => {
+                if tx.send(line).is_err() {
+                    break;
+                }
+            }
+        }
+    });
+    rx
+}
+
+fn modified(path: &Path) -> Option<SystemTime> {
+    fs::metadata(path).and_then(|m| m.modified()).ok()
+}
+
+fn run_exercise(name: &str) -> io::Result<()> {
+    let output = Command::new("cargo").arg("test").arg("--").arg(name).output()?;
+    report(&output);
+    Ok(())
+}
+
+/// Runs the exercise's tests, then runs them again every time its file is
+/// saved, until the user presses Enter. Returns false if stdin was closed.
+fn watch_exercise(name: &str, input: &Receiver<String>) -> io::Result<bool> {
+    let path = Path::new("src/exercises").join(format!("{name}.rs"));
+    let mut last = modified(&path);
+
+    let banner = || {
+        println!(
+            "{} {} ({})",
+            "👀 Watching".cyan().bold(),
+            path.display(),
+            "press Enter to go back to the menu".yellow()
+        );
+    };
+
+    run_exercise(name)?;
+    banner();
+
+    loop {
+        match input.recv_timeout(Duration::from_millis(500)) {
+            Ok(_) => return Ok(true),
+            Err(RecvTimeoutError::Disconnected) => return Ok(false),
+            Err(RecvTimeoutError::Timeout) => {}
+        }
+
+        let now = modified(&path);
+        if now != last {
+            last = now;
+            // Clear the screen so each run starts on a fresh page.
+            print!("\x1B[2J\x1B[1;1H");
+            println!("{} {}", "🔄 Change detected in".cyan().bold(), path.display());
+            run_exercise(name)?;
+            banner();
+        }
+    }
 }
 
 /// Prints the output of `cargo test` with colors and emojis:
