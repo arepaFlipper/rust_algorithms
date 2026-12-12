@@ -1,12 +1,43 @@
-// Compare two arrays and return a new array with any items only found in one of the two given arrays,
-// but not both. In other words, return the symmetric difference of the two arrays.
+// NOTE: Compare two arrays and return a new array with any items only found in one of the two given arrays,
+//       but not both. In other words, return the symmetric difference of the two arrays.
 
-// Note: You can return the array with its elements in any order.
+// NOTE: You can return the array with its elements in any order.
 
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn diff_array<'a>(arr1: Vec<&'a str>, arr2: Vec<&'a str>) -> Vec<&'a str> {
-    unimplemented!()
+    let mut res: Vec<&str> = Vec::new();
+
+    for string in arr1 {
+        res.push(string);
+    }
+
+    for string in arr2 {
+        if res.contains(&string) {
+            let idx = res.iter().position(|&x| x == string).unwrap();
+
+            res.remove(idx);
+        } else {
+            res.push(string);
+        }
+    }
+
+    res.sort_by(|a,b| a.to_lowercase().cmp(&b.to_lowercase()));
+    res
+}
+
+fn solution1<'a>(arr1: Vec<&'a str>, arr2: Vec<&'a str>) -> Vec<&'a str> {
+    let mut res: Vec<&str> = Vec::new();
+
+    for element in arr1 {
+        res.push(element);
+    }
+
+    for element in arr2 {
+        res.retain(|&x| x != element);
+    }
+
+    res
 }
 
 #[cfg(test)]
