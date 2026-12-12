@@ -1,13 +1,22 @@
-// You will be provided with an initial array (the first argument in the destroyer function),
+// NOTE: You will be provided with an initial array (the first argument in the destroyer function),
 // followed by one or more arguments. Remove all elements from the initial array that are of
 // the same value as these arguments.
-
-// Note: You have to use the arguments object.
 
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn destroyer(arr: &mut Vec<i32>, args: &[i32]) -> Vec<i32> {
-    unimplemented!()
+    for arg in args {
+        arr.retain(|&x| x != *arg);
+    }
+    println!(" arr: {:?}", arr);
+    arr.to_vec()
+}
+
+fn solution1(arr: &mut Vec<i32>, args: &[i32]) -> Vec<i32> {
+    arr.retain(|&num| { !args.contains(&num) });
+    let res: Vec<i32> = arr.clone();
+    println!(" res: {:?}", res);
+    res
 }
 
 #[cfg(test)]
