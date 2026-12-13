@@ -1,12 +1,47 @@
 // NOTE:Convert a string to spinal case. Spinal case is all-lowercase-words-joined-by-dashes.
 
+use regex::Regex;
+
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn spinal_case(s: String) -> String {
-    unimplemented!()
+    let mut res: String = s.clone();
+    println!(" 🧃 res: {res}"); // 🧃 Print initial string
+
+    // 🫙 Match a lowercase letter followed immediately by an uppercase letter
+    let re = Regex::new(r"(?P<lower>[a-z])(?P<upper>[A-Z])").unwrap();
+
+    res = re.replace_all(&res, "${lower} ${upper}").to_string(); // 🫙 Insert a space between camelCase boundaries
+    println!(" 🫙 res: {res}");
+
+    let re = Regex::new(r"\s|_").unwrap(); // 🏺 Match whitespace or underscores
+    res = re
+        .split(&res) // 🏺 Split the string into word slices at spaces and underscores
+        .collect::<Vec<&str>>() // 🏺 Collect word slices into a Vec<&str> ["This", "Is", "Spinal", "Tap"]
+        .into_iter()
+        .map(|word| word.to_lowercase()) // 🏺 Convert each word to lowercase
+        .collect::<Vec<String>>() // 🏺 Collect lowercase words into a Vec<String>
+        .join("-"); // 🏺 Join all words together with hyphens
+    println!(" 🏺 res: {res}");
+
+    res
 }
 
-fn solution1(s: String) -> String {
+fn solution1(mut s: String) -> String {
+    let re = Regex::new(r"(?P<lower>[a-z])(?P<upper>[A-Z])").unwrap();
+
+    s = re.replace_all(&s, "${lower} ${upper}").to_string();
+
+    let re = Regex::new(r"\s|_").unwrap();
+    re.split(&s)
+        .collect::<Vec<&str>>()
+        .into_iter()
+        .map(|s| s.to_lowercase())
+        .collect::<Vec<String>>()
+        .join("-")
+}
+
+fn solution2(s: String) -> String {
     let mut res: String = String::new();
     let camel_case: bool = !s.contains(' ') && !s.contains('_') && !s.contains('-');
     for c in s.chars() {
@@ -23,7 +58,7 @@ fn solution1(s: String) -> String {
     res
 }
 
-fn solution2(s: String) -> String {
+fn solution3(s: String) -> String {
     let mut res: String = String::new();
     let camel_case: bool = !s.contains([' ', '_', '-']); // 🔧 refactor here
     for c in s.chars() {
