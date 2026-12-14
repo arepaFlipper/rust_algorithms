@@ -11,6 +11,8 @@
 
 use std::borrow::Cow;
 
+use regex::Regex;
+
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn my_replace(s: &str, before: &str, after: &str) -> String {
@@ -41,6 +43,32 @@ fn capitalize_first(s: &str) -> String {
     match chars.next() {
         None => String::new(),
         Some(first) => first.to_uppercase().chain(chars).collect(),
+    }
+}
+
+fn solution1(s: &str, before: &str, after: &str) -> String {
+    // 🔍 Regex to check if first letter of "before" is capital
+    let re: Regex = Regex::new(r"^[A-Z]").unwrap();
+
+    // 🪄 Converting `after` from String and making it mutable
+    let mut after = after.to_string();
+
+    // ⬆️ If it is captal then capitalize first letter of `after` too.
+    if re.is_match(before) {
+        after = first_to_upper(&after);
+    } else if !re.is_match(before) && re.is_match(&after) {
+        after = after.to_lowercase();
+    }
+
+    s.replace(before, &after)
+}
+
+fn first_to_upper(s: &str) -> String {
+    let mut c = s.chars();
+
+    match c.next() {
+        None => String::new(),
+        Some(f) => f.to_uppercase().collect::<String>() + c.as_str(),
     }
 }
 
