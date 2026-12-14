@@ -1,16 +1,28 @@
-// Pig Latin is a way of altering English Words. The rules are as follows:
-
+// NOTE: Pig Latin is a way of altering English Words. The rules are as follows:
 // - If a word begins with a consonant, take the first consonant or consonant cluster,
-// move it to the end of the word, and add ay to it.
-
+//// move it to the end of the word, and add ay to it.
 // - If a word begins with a vowel, just add way at the end.
-
 // Translate the provided string to Pig Latin. Input strings are guaranteed to be English words in all lowercase.
+
+use regex::Regex;
 
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn translate_pig_latin(s: String) -> String {
-    unimplemented!()
+    let mut result: String = String::new();
+    let re = Regex::new(r"^[aeiou]+").unwrap(); // 🔍 find the vowels at the string begining
+
+    if re.is_match(&s) {
+        result.push_str(&s);
+        result.push_str("way");
+    } else {
+        // 🔍 split a word starting with a non-wowel into two named capture groups:
+        let re = Regex::new(r"(?P<consonant>^[^aeiou]+)(?P<rest>\w*)").unwrap();
+        //  👥 <consonant>: leading consonant cluster
+        //  👥 <rest>: the remainder of the word
+        result = re.replace(&s, "${rest}${consonant}ay").to_string();
+    }
+    result
 }
 
 #[cfg(test)]
