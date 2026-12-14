@@ -48,29 +48,32 @@ fn solution1(
 mod tests {
     use super::*;
 
-    #[test]
-    fn test1() {
-        let collection = vec![
-            HashMap::from([
-                ("first".to_string(), "Romeo".to_string()),
-                ("last".to_string(), "Montague".to_string()),
-            ]),
-            HashMap::from([
-                ("first".to_string(), "Mercutio".to_string()),
-                ("last".to_string(), "null".to_string()),
-            ]),
-            HashMap::from([
+    // Every test below runs once for each solution listed here.
+    crate::test_solutions!([what_is_in_a_name, solution1], {
+        #[test]
+        fn test1() {
+            let collection = vec![
+                HashMap::from([
+                    ("first".to_string(), "Romeo".to_string()),
+                    ("last".to_string(), "Montague".to_string()),
+                ]),
+                HashMap::from([
+                    ("first".to_string(), "Mercutio".to_string()),
+                    ("last".to_string(), "null".to_string()),
+                ]),
+                HashMap::from([
+                    ("first".to_string(), "Tybalt".to_string()),
+                    ("last".to_string(), "Capulet".to_string()),
+                ]),
+            ];
+            let query = HashMap::from([("last".to_string(), "Capulet".to_string())]);
+
+            let result = vec![HashMap::from([
                 ("first".to_string(), "Tybalt".to_string()),
                 ("last".to_string(), "Capulet".to_string()),
-            ]),
-        ];
-        let query = HashMap::from([("last".to_string(), "Capulet".to_string())]);
+            ])];
 
-        let result = vec![HashMap::from([
-            ("first".to_string(), "Tybalt".to_string()),
-            ("last".to_string(), "Capulet".to_string()),
-        ])];
-
-        assert_eq!(what_is_in_a_name(collection, query), result);
-    }
+            assert_eq!(solution(collection, query), result);
+        }
+    });
 }

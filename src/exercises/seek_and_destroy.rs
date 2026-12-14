@@ -23,35 +23,38 @@ fn solution1(arr: &mut Vec<i32>, args: &[i32]) -> Vec<i32> {
 mod tests {
     use super::*;
 
-    #[test]
-    fn test1() {
-        let mut arr = vec![1, 2, 3, 1, 2, 3];
-        let args = vec![2, 3];
+    // Every test below runs once for each solution listed here.
+    crate::test_solutions!([destroyer, solution1], {
+        #[test]
+        fn test1() {
+            let mut arr = vec![1, 2, 3, 1, 2, 3];
+            let args = vec![2, 3];
 
-        assert_eq!(destroyer(&mut arr, &args), [1, 1]);
-    }
+            assert_eq!(solution(&mut arr, &args), [1, 1]);
+        }
 
-    #[test]
-    fn test2() {
-        let mut arr = vec![1, 2, 3, 5, 1, 2, 3];
-        let args = vec![2, 3];
+        #[test]
+        fn test2() {
+            let mut arr = vec![1, 2, 3, 5, 1, 2, 3];
+            let args = vec![2, 3];
 
-        assert_eq!(destroyer(&mut arr, &args), [1, 5, 1]);
-    }
+            assert_eq!(solution(&mut arr, &args), [1, 5, 1]);
+        }
 
-    #[test]
-    fn test3() {
-        let mut arr = vec![3, 5, 1, 2, 2];
-        let args = vec![2, 3, 5];
+        #[test]
+        fn test3() {
+            let mut arr = vec![3, 5, 1, 2, 2];
+            let args = vec![2, 3, 5];
 
-        assert_eq!(destroyer(&mut arr, &args), [1]);
-    }
+            assert_eq!(solution(&mut arr, &args), [1]);
+        }
 
-    #[test]
-    fn test4() {
-        let mut arr = vec![2, 3, 2, 3];
-        let args = vec![2, 3];
+        #[test]
+        fn test4() {
+            let mut arr = vec![2, 3, 2, 3];
+            let args = vec![2, 3];
 
-        assert_eq!(destroyer(&mut arr, &args).len(), 0);
-    }
+            assert_eq!(solution(&mut arr, &args).len(), 0);
+        }
+    });
 }

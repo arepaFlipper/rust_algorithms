@@ -79,35 +79,38 @@ fn solution3(s: String) -> String {
 mod tests {
     use super::*;
 
-    #[test]
-    fn test1() {
-        assert_eq!(
-            spinal_case("This Is Spinal Tap".to_string()),
-            "this-is-spinal-tap"
-        );
-    }
+    // Every test below runs once for each solution listed here.
+    crate::test_solutions!([spinal_case, solution1, solution2, solution3], {
+        #[test]
+        fn test1() {
+            assert_eq!(
+                solution("This Is Spinal Tap".to_string()),
+                "this-is-spinal-tap"
+            );
+        }
 
-    #[test]
-    fn test2() {
-        assert_eq!(
-            spinal_case("thisIsSpinalTap".to_string()),
-            "this-is-spinal-tap"
-        );
-    }
+        #[test]
+        fn test2() {
+            assert_eq!(
+                solution("thisIsSpinalTap".to_string()),
+                "this-is-spinal-tap"
+            );
+        }
 
-    #[test]
-    fn test3() {
-        assert_eq!(
-            spinal_case("The_Andy_Griffith_Show".to_string()),
-            "the-andy-griffith-show"
-        );
-    }
+        #[test]
+        fn test3() {
+            assert_eq!(
+                solution("The_Andy_Griffith_Show".to_string()),
+                "the-andy-griffith-show"
+            );
+        }
 
-    #[test]
-    fn test4() {
-        assert_eq!(
-            spinal_case("Teletubbies say Eh-oh".to_string()),
-            "teletubbies-say-eh-oh"
-        );
-    }
+        #[test]
+        fn test4() {
+            assert_eq!(
+                solution("Teletubbies say Eh-oh".to_string()),
+                "teletubbies-say-eh-oh"
+            );
+        }
+    });
 }
