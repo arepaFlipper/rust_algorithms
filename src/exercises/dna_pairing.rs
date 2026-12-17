@@ -11,7 +11,19 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn pair_element(s: &str) -> Vec<[char; 2]> {
-    unimplemented!()
+    s.chars().map(|c| match_base_pair(c)).collect()
+}
+
+fn solution1(s: &str) -> Vec<[char; 2]> {
+    let chars: Vec<char> = s.chars().collect();
+    println!(" chars: {:?}", chars);
+
+    let mut res: Vec<[char; 2]> = Vec::new();
+    for c in chars {
+        println!(" c: {c}");
+        res.push(match_base_pair(c));
+    }
+    res
 }
 
 // Function to return an array of 2 chars with the matching base DNA pair
