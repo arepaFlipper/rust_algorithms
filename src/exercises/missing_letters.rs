@@ -5,7 +5,19 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn fear_not_letter(s: &str) -> Option<char> {
-    unimplemented!()
+    let chars: Vec<u8> = s.chars().map(|c| c as u8).collect();
+    let mut prev = *chars.first()?;
+    println!(" chars: {:?}, prev: {}", chars, prev);
+    for &code in chars.iter().skip(1) {
+        println!(" code: {}", code);
+        if code != prev + 1 {
+            return Some((prev + 1) as char);
+        } else {
+            prev = code;
+        }
+    }
+
+    None
 }
 
 #[cfg(test)]
