@@ -4,7 +4,24 @@
 
 #[allow(dead_code)]
 #[allow(unused_variables)]
+
 fn fear_not_letter(s: &str) -> Option<char> {
+    let mut curr_char_code: u8 = s.chars().next()? as u8;
+    println!(" curr_char_code: {curr_char_code}");
+    let mut missing = None;
+
+    for c in s.chars() {
+        if c as u8 == curr_char_code {
+            curr_char_code += 1;
+        } else {
+            missing = Some(curr_char_code as char);
+            break;
+        }
+    }
+    missing
+}
+
+fn solution1(s: &str) -> Option<char> {
     let chars: Vec<u8> = s.chars().map(|c| c as u8).collect();
     let mut prev = *chars.first()?;
     println!(" chars: {:?}, prev: {}", chars, prev);
