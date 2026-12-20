@@ -9,7 +9,15 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn unite_unique(arr: Vec<Vec<i32>>) -> Vec<i32> {
-    unimplemented!()
+    let mut res: Vec<i32> = Vec::new();
+    for set in arr {
+        for num in set {
+            if !res.contains(&num) {
+                res.push(num);
+            }
+        }
+    }
+    res
 }
 
 #[cfg(test)]
