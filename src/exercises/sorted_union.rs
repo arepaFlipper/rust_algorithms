@@ -9,6 +9,18 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn unite_unique(arr: Vec<Vec<i32>>) -> Vec<i32> {
+    let arr: Vec<i32> = arr.into_iter().flatten().collect();
+    let mut result = Vec::new();
+
+    for num in arr {
+        if !result.contains(&num) {
+            result.push(num);
+        }
+    }
+    result
+}
+
+fn solution1(arr: Vec<Vec<i32>>) -> Vec<i32> {
     let mut res: Vec<i32> = Vec::new();
     for set in arr {
         for num in set {
