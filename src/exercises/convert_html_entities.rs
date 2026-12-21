@@ -13,6 +13,43 @@ use std::collections::HashMap;
 #[allow(unused_variables)]
 fn convert_html(s: &str) -> String {
     let html_eq = HashMap::from([
+        ('<', "&lt;"),
+        ('>', "&gt;"),
+        ('"', "&quot;"),
+        ('\'', "&apos;"),
+    ]);
+
+    let mut res: String = s.to_string();
+    res = res.replace('&', "&amp;").to_string(); // 🚨 Due to random hashMap iteration we ensure
+                                                 // 👆🏻 this replacement first
+    for (old, new) in html_eq {
+        res = res.replace(old, new).to_string();
+        println!("res: {:?}", res);
+    }
+
+    res.to_string()
+}
+
+fn solution1(s: &str) -> String {
+    let html_eq: [(char, &str); 5] = [
+        ('&', "&amp;"),
+        ('<', "&lt;"),
+        ('>', "&gt;"),
+        ('"', "&quot;"),
+        ('\'', "&apos;"),
+    ];
+
+    let mut res: String = s.to_string();
+    for (old, new) in html_eq {
+        res = res.replace(old, new);
+        println!("res: {}, old: {}, new: {}", res, old, new);
+    }
+
+    res
+}
+
+fn solution2(s: &str) -> String {
+    let html_eq = HashMap::from([
         ('&', "&amp;"),
         ('<', "&lt;"),
         ('>', "&gt;"),
