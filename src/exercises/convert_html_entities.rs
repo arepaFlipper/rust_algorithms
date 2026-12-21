@@ -8,39 +8,28 @@
 
 use std::collections::HashMap;
 
+const ENTITIES: [(char, &str); 5] = [
+    ('&', "&amp;"),
+    ('<', "&lt;"),
+    ('>', "&gt;"),
+    ('"', "&quot;"),
+    ('\'', "&apos;"),
+];
+
 // Some characters and their corresponding HTML entities
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn convert_html(s: &str) -> String {
-    let html_eq = HashMap::from([
-        ('<', "&lt;"),
-        ('>', "&gt;"),
-        ('"', "&quot;"),
-        ('\'', "&apos;"),
-    ]);
-
-    let mut res: String = s.to_string();
-    res = res.replace('&', "&amp;").to_string(); // 🚨 Due to random hashMap iteration we ensure
-                                                 // 👆🏻 this replacement first
-    for (old, new) in html_eq {
-        res = res.replace(old, new).to_string();
-        println!("res: {:?}", res);
+    let mut result: String = String::from(s);
+    for (c, e) in ENTITIES {
+        result = result.replace(c, e);
     }
-
-    res.to_string()
+    result
 }
 
 fn solution1(s: &str) -> String {
-    let html_eq: [(char, &str); 5] = [
-        ('&', "&amp;"),
-        ('<', "&lt;"),
-        ('>', "&gt;"),
-        ('"', "&quot;"),
-        ('\'', "&apos;"),
-    ];
-
     let mut res: String = s.to_string();
-    for (old, new) in html_eq {
+    for (old, new) in ENTITIES {
         res = res.replace(old, new);
         println!("res: {}, old: {}, new: {}", res, old, new);
     }
@@ -49,13 +38,7 @@ fn solution1(s: &str) -> String {
 }
 
 fn solution2(s: &str) -> String {
-    let html_eq = HashMap::from([
-        ('&', "&amp;"),
-        ('<', "&lt;"),
-        ('>', "&gt;"),
-        ('"', "&quot;"),
-        ('\'', "&apos;"),
-    ]);
+    let html_eq = HashMap::from(ENTITIES); // 😚 Beautiful !!
 
     let mut res: String = String::new();
 
@@ -67,6 +50,18 @@ fn solution2(s: &str) -> String {
         }
     }
     res
+}
+
+fn solution3(s: &str) -> String {
+    let mut res: String = s.to_string();
+    res = res.replace('&', "&amp;").to_string(); // 🚨 Due to random hashMap iteration we ensure
+                                                 // 👆🏻 this replacement first
+    for (old, new) in ENTITIES {
+        res = res.replace(old, new).to_string();
+        println!("res: {:?}", res);
+    }
+
+    res.to_string()
 }
 
 #[cfg(test)]
