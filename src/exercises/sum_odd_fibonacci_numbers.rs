@@ -8,7 +8,50 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn sum_fibs(num: i64) -> i64 {
-    unimplemented!()
+    let mut prev: i64 = 0;
+    let mut curr: i64 = 1;
+    let mut sum: i64 = 0;
+
+    while curr <= num {
+        if curr % 2 == 1 {
+            sum = sum + curr;
+        }
+
+        let next = curr + prev;
+
+        prev = curr;
+        curr = next;
+    }
+    sum
+}
+
+fn solution1(num: i64) -> i64 {
+    // Recursion-Brute force solution
+    fn helper(curr: i64, next: i64, num: i64, acc: i64) -> i64 {
+        if curr > num {
+            return acc;
+        }
+        let updated_acc = if curr % 2 != 0 { acc + curr } else { acc };
+        helper(next, curr + next, num, updated_acc)
+    }
+
+    helper(1, 1, num, 0)
+}
+
+fn solution2(num: i64) -> i64 {
+    fn helper(curr: i64, next: i64, remaining: i64) -> i64 {
+        let is_odd = curr % 2 != 0;
+        if is_odd && remaining == 1 {
+            return curr;
+        }
+        let next_remaining = if is_odd { remaining - 1 } else { remaining };
+        helper(next, curr + next, next_remaining)
+    }
+    if num == 0 {
+        0
+    } else {
+        helper(1, 1, num)
+    }
 }
 
 #[cfg(test)]
