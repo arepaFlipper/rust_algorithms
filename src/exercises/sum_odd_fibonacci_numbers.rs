@@ -14,7 +14,8 @@ fn sum_fibs(num: i64) -> i64 {
 
     while curr <= num {
         if curr % 2 == 1 {
-            sum = sum + curr;
+            // sum = sum + curr;
+            sum += curr;
         }
 
         let next = curr + prev;

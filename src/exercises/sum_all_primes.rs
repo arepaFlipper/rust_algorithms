@@ -7,6 +7,14 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn sum_primes(num: i64) -> i64 {
+    (2..=num).filter(|&n| is_prime(n)).sum()
+}
+
+fn is_prime(n: i64) -> bool {
+    (2..=(n as f64).sqrt() as i64).all(|i| n % i != 0)
+}
+
+fn solution1(num: i64) -> i64 {
     let mut res: i64 = 0;
     let mut count: i64 = 1;
     let mut primes: Vec<i64> = Vec::new();
