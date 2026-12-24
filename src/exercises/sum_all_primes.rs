@@ -7,7 +7,22 @@
 #[allow(dead_code)]
 #[allow(unused_variables)]
 fn sum_primes(num: i64) -> i64 {
-    unimplemented!()
+    let mut res: i64 = 0;
+    let mut count: i64 = 1;
+    let mut primes: Vec<i64> = Vec::new();
+
+    while count < num {
+        count += 1;
+        let is_prime: bool = !primes.iter().any(|&element| count % element == 0);
+        println!("count: {count}, is_prime: {is_prime}");
+        if is_prime {
+            primes.push(count);
+        }
+    }
+
+    println!("primes: {:?}", primes);
+    res = primes.iter().sum();
+    res
 }
 
 #[cfg(test)]
@@ -16,7 +31,7 @@ mod tests {
 
     #[test]
     fn test1() {
-        assert_eq!(sum_primes(10), 17);
+        assert_eq!(sum_primes(10), 17); // 2 + 3 + 5 + 7 = 17
     }
 
     #[test]
